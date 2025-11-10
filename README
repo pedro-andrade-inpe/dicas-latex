@@ -1,187 +1,202 @@
-====== Dicas de LaTeX ======
+# Dicas de LaTeX
 
 O objetivo de escrever um texto em LaTeX é não somente estruturar o conteúdo em um código-fonte independente do formato usado, mas também produzir um documento visualmente agradável.
-Este documento apresenta algumas dicas de LaTeX com o objetivo de auxiliar os alunos de pós-graduação do INPE a melhorar qualidade visual das suas teses, dissertações e artigos. Se você tiver alguma dica que considere interessante escreva para pedro <dot> andrade <at> inpe <dot> br, que colocarei aqui.
 
-==== Aspas ====
+Este documento apresenta algumas dicas de LaTeX com o objetivo de auxiliar os alunos de pós-graduação do INPE a melhorar a qualidade visual das suas teses, dissertações e artigos.
 
-As aspas em LaTeX usam caracteres especiais para início e final. O início é representado pelo símbolo de crase (`), e o final pelo símbolo de aspas simples ('). Para aspas duplas basta repetir os caracteres. Por exemplo: 
+Se você tiver alguma dica que considere interessante, escreva para pedro <dot> andrade <at> inpe <dot> br, que colocarei aqui.
 
-<code>
+---
+
+## Aspas
+
+As aspas em LaTeX usam caracteres especiais para início e final.  
+O início é representado pelo símbolo de crase (`), e o final pelo símbolo de aspas simples (').  
+Para aspas duplas, basta repetir os caracteres:
+
+```latex
 `texto entre aspas simples'
 ``texto entre aspas duplas''
-</code>
+```
 
-==== Traços e Travessões ====
+---
 
-  * um traço para  hífen, para separar palavras compostas
-  * dois traços para intervalos
-  * três traços para sinal de pontuação para interrupção de sentença
-  * para números negativos, melhor colocar entre cifrões, como qualquer número
+## Traços e Travessões
+
+- um traço para hífen, para separar palavras compostas;
+- dois traços para intervalos;
+- três traços para travessões (interrupção de sentença);
+- para números negativos, melhor colocar entre cifrões.
 
 Exemplos:
-<code>
+
+```latex
 vaga-lume
 3--7 (3 a 7)
 Maria --- funcionária da prefeitura --- aconselhou-me que fizesse assim.
 $-2$
-</code>
+```
 
-==== Final de Parágrafo e Referências a Figuras e Tabelas ====
+---
 
-Nos finais de parágrafo, é recomendável que não fique sobrando uma única palavra na última linha. Para evitar isto, o LaTex possui o caractere especial ~, que funciona como espaço e deixa as duas palavras conectadas, colocando-as na mesma linha. Também é recomendável usar este caractere nas enumerações de Figuras e Tabelas. Por exemplo: 
+## Final de Parágrafo e Referências a Figuras e Tabelas
 
-<code>
+Use o caractere `~` para impedir que duas palavras sejam separadas entre linhas, e também ao citar figuras e tabelas:
+
+```latex
 Na Figura~\ref{fig:intro} [...]
-</code>
+```
 
-Isto garante que Figura e o seu o número fiquem na mesma linha. Também é recomendável usar o ~ entre valores e suas unidades de medida.
+Também é recomendável usar `~` entre valores e unidades de medida.
 
-==== Forçar uma ou mais palavras inteiras em uma linha ====
+---
 
-Às vezes o LaTex automaticamente separa sílabas para quebrar uma palavra em mais de uma linha. Por exemplo, o ~ (acima) pode separar a última palavra para garantir que a última e a penúltima fiquem na mesma linha e assim produz uma última linha com apenas parte de uma palavra. Outro exemplo é quando se esta introduzindo um conceito importante no texto e o nome fica quebrado em duas linhas. Para forçar que uma ou mais palavras fiquem em uma mesma linha, coloque ela ou elas dentro de um \mbox:
+## Forçar uma ou mais palavras na mesma linha
 
-<code>
+Quando o LaTeX quebra uma palavra ou expressão importante entre linhas, utilize `\mbox{}`:
+
+```latex
 Eu não quero uma linha com apenas um pedaço de \mbox{uma~palavra.}
-</code>
+```
 
-==== Description ====
+---
 
-As listas mais conhecidas do LaTeX são o enumerate (1, 2, 3, ...) e o itemize (todos os itens com um bullet no começo). Uma lista particularmente interessante é o description, que tem um texto ao invés de um bullet ou número. Por exemplo:
+## Lista do tipo *description*
 
-<code>
+Além de `enumerate` e `itemize`, existe o ambiente `description`, onde cada item possui um rótulo:
+
+```latex
 \begin{description}
 \item[Pequena:] Zero a quatro módulos fiscais.
 \item[Média:] Quatro a 15 módulos fiscais.
 \item[Grande:] Mais de 15 módulos fiscais.
 \end{description}
-</code>
+```
 
-==== Localização de Tabelas e Figuras ====
+---
 
-Existem três modos básicos para a localização de Tabelas e Figuras: h (aqui), t (topo da página) e b (final da página).
-Lembrando que Tabelas e Figuras devem aparecer na página em que foram citadas pela primeira vez (preferencialmente) ou em alguma página subsequente. Nunca em uma página antes de serem citadas.
+## Localização de Tabelas e Figuras
 
-O código abaixo indica a preferência que a figura deverá estar. Preferencialmente aqui, se não puder coloque no topo, e se não puder coloque no final da página.
+Posicionamento de figuras:
 
-<code>
+- `h` → aqui
+- `t` → topo da página
+- `b` → final da página
+
+```latex
 \begin{figure}[htb]
-</code>
+```
 
-Se quiser obrigar uma figura a ficar em um determinado lugar, basta usar a exclamação. Por exemplo, no código abaixo, a figura ficará obrigatoriamente no início da página:
+Para forçar um posicionamento:
 
-<code>
+```latex
 \begin{figure}[!t]
-</code>
+```
 
-=== Citação ===
+---
 
-Existem duas formas básicas de citar a literatura, o cite e o citeonline. Veja a diferença entre eles abaixo:
+## Citação
 
-<code>
+```latex
 \citeonline{nust2017opening} propõem o \textit{Executable Research Compendium} (ERC), uma 
 especificação para empacotar pesquisas computacionais a fim de reproduzir os resultados 
 de pesquisas \cite{nust2017opening}.
-</code>
+```
 
-Este código gera o seguinte texto:
+Gera algo como:
 
-Nüst et al. (2017) propõem o Executable Research Compendium(ERC), uma especi-ficação para empacotar pesquisas computacionais a fim de reproduzir os resultadosde pesquisas (NÜST et al., 2017).
+> Nüst et al. (2017) propõem o Executable Research Compendium (ERC)... (NÜST et al., 2017).
 
-Obviamente você deve escolher apenas uma das duas formas para citar uma determinada referência.
+Escolha apenas uma das duas formas (`\cite` ou `\citeonline`) para cada referência.
 
-==== Página com orientação de paisagem ====
+---
 
-Coloque em publicacao.tex:
+## Página com orientação paisagem
 
-<code>
+Adicionar no `publicacao.tex`:
+
+```latex
 \usepackage{pdflscape}
+```
 
-[...]
-\begin{document}
-</code>
+Usar em uma página específica:
 
-Depois basta usar o begin e end landscape para colocar um determinado conteúdo em uma página com orientação de paisagem.
-
-<code>
+```latex
 \begin{landscape}
 \begin{table}
 [...]
 \end{table}
 \end{landscape}
-</code>
+```
 
-==== Capítulos com nota de rodapé no título ====
+---
 
-Quando um capítulo foi baseado em um artigo publicado ou submetido, é recomendável deixar esta informação explícita através de uma nota de rodapé. Por exemplo:
+## Capítulos com nota de rodapé no título
 
-<code>
+```latex
 \chapter{LAND COVER CLASSIFICATIONS OF CLEAR-CUT DEFORESTATION USING DEEP LEARNING}
 \vspace{-1.08cm}\hspace{7.02cm}
 \footnote{This chapter is an adapted version of:\\
 Sanchez, A., Picoli, M., Andrade, P.R., Simões, R., Santos, L., Chaves, M., Begotti, R., Camara, G. (2019). 
 Land Cover Classifications of Clear-cut Deforestation Using Deep Learning. In: Geoinfo 2019. pp. 48–56.}
-</code>
+```
 
-Corrija o espaço horizontal (7.02cm) para deixar o número da nota de rodapé logo depois do texto. Quando maior este valor, mais à direita o número vai ficar.
+Ajuste o valor do `\hspace` para posicionar o número da nota corretamente.
 
-==== Caracteres em maiúsculo nas referências ====
+---
 
-Nas refências, o LaTex usualmente converte palavras para minúsculo automaticamente. Para forçar que um
-caracter fique em maiúsculo, coloque entre chaves. Por exemplo:
+## Caracteres em maiúsculo nas referências
 
-<code>
+Para evitar que palavras sejam convertidas para minúsculas no BibTeX:
+
+```latex
 Modelos de uso da terra {III}: Uma nova abordagem
-</code>
+```
 
-==== Macros ====
+---
 
-É muito comum em um texto aparecer uma mesma palavra ou sequência de palavras frequentemente. Se a palavra for grande ou necessitar algum tratamento especial (como por exemplo itálico), a chance de erros de escrita é grande. Para simplificar, é aconselhável usar macros. Macros podem ser definidas em qualquer lugar do texto, contanto que você declare antes de usar (mas é recomendável definir todas no início do texto, e se tiver muitas é bom deixar as definições ordenadas alfabeticamente). Seguem exemplos de macros:
+## Macros
 
-<code>
+```latex
 \newcommand{\arnold}{Arnold Schwarzenegger}
 \newcommand{\script}{{\it script}}
 \newcommand{\scripts}{{\it scripts}}
 \newcommand{\code}[1]{{\tt #1}}
 \newcommand{\function}[1]{\code{#1()}}
-</code>
+```
 
-Segue exemplo de código que usa as macros:
+Uso:
 
-<code>
+```latex
 \arnold~implementou um {\script} com a função \function{illbeback}.
-</code>
+```
 
-Note acima que você pode chamar a macro de duas maneiras e elas impactam na questão de ter ou não um espaço após a macro. É importante lembrar que não se deve usar espaço antes de dois pontos, ponto ou vírgula.
+---
 
-==== Links para páginas na Internet ====
+## Links para páginas na Internet
 
-Para criar links para páginas na Internet, use o comando href:
-
-<code>
+```latex
 \usepackage{hyperref}
-
-[...]
 
 \begin{document}
 
 Acesse a página do INPE \href{http://www.inpe.br}{aqui}.
-</code>
+```
 
-==== Localização final das figuras e tabelas ====
+---
 
-Em LaTeX, é sempre recomendável verificar a localização das figuras quando o texto estiver pronto. Algumas poderiam ficar em páginas anteriores mas não estão por falta de espaço. Lembre que figuras devem estar na página em que são citadas pela primeira vez ou depois. Algumas dicas:
-  * Você pode colocar o código de uma figura antes do parágrafo que a cita (note que esta é uma exceção), de forma a quebrar o parágrafo que a cita em duas páginas, contanto que a citação à figura fique na primeira página.
-  * Você pode usar vspace para adicionar ou remover espaços entre parágrafos, antes e depois da figura, ou no início de seções.
-  * Você pode eventualmente alterar uma frase ou outra em algum parágrafo para economizar ou gastar uma ou mais linhas e com isto ajeitar a localização das figuras.
+## Localização final de figuras e tabelas
 
-As mesmas dicas acima se aplicam para tabelas. Lembre ainda que ajustar figuras e tabelas deve ser feito do começo para o final do texto e de forma simultânea.
+- Figuras devem aparecer onde foram citadas pela primeira vez ou depois
+- Pode-se usar `\vspace` para ajustes
+- Ajustes finos devem ser feitos do começo ao fim do documento
 
-==== Separação de Sílabas em Português ====
+---
 
-<code>
+## Separação de Sílabas em Português
+
+```latex
 \usepackage[portuguese]{babel}
 
-[...]
 \begin{document}
-</code>
+```
